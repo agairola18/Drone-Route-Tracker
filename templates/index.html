@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Delivery Route Optimizer</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+
+        <div class="header">
+
+            <h1>Smart Delivery Route Optimizer</h1>
+
+            <p>
+                AI Based Smart Routing Dashboard
+            </p>
+
+        </div>
+
+        <!-- FORM -->
+
+        <form method="POST">
+
+            <!-- START LOCATION -->
+
+            <div class="form-group">
+
+                <label>Start Location</label>
+
+                <select name="start" required>
+
+                    {% for loc in locations %}
+
+                    <option value="{{ loc }}">
+
+                        {{ loc }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <!-- END LOCATION -->
+
+            <div class="form-group">
+
+                <label>Destination</label>
+
+                <select name="end" required>
+
+                    {% for loc in locations %}
+
+                    <option value="{{ loc }}">
+
+                        {{ loc }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <!-- PAYLOAD -->
+
+            <div class="form-group">
+
+                <label>Payload Weight</label>
+
+                <input
+                    type="number"
+                    name="payload"
+                    placeholder="Enter Payload Weight"
+                    step="0.1"
+                    required
+                >
+
+            </div>
+
+            <!-- BATTERY SLIDER -->
+
+            <div class="form-group">
+
+                <label>
+
+                    Battery Level:
+                    <span id="batteryValue">
+
+                        100
+
+                    </span> %
+
+                </label>
+
+                <input
+                    type="range"
+                    min="10"
+                    max="200"
+                    value="100"
+                    name="battery"
+                    id="batterySlider"
+                >
+
+            </div>
+
+            <!-- BUTTON -->
+
+            <button type="submit">
+
+                Find Smart Route
+
+            </button>
+
+        </form>
+
+        <!-- RESULTS -->
+
+        {% if path %}
+
+        <div class="result-card">
+
+            <h2>Route Results</h2>
+
+            <!-- STATUS -->
+
+            <p>
+
+                <strong>Status:</strong>
+
+                {% if status == "Safe" %}
+
+                <span class="safe">
+
+                    {{ status }}
+
+                </span>
+
+                {% elif "Charging" in status %}
+
+                <span class="danger">
+
+                    {{ status }}
+
+                </span>
+
+                {% else %}
+
+                <span class="warning">
+
+                    {{ status }}
+
+                </span>
+
+                {% endif %}
+
+            </p>
+
+            <!-- MODE -->
+
+            <p>
+
+                <strong>Mode:</strong>
+
+                {{ mode }}
+
+            </p>
+
+            <!-- PATH -->
+
+            <p>
+
+                <strong>Optimal Path:</strong>
+
+                {{ path }}
+
+            </p>
+
+            <!-- COST -->
+
+            <p>
+
+                <strong>Total Cost:</strong>
+
+                {{ cost }}
+
+            </p>
+
+            <!-- STOPS -->
+
+            {% if stops %}
+
+            <p>
+
+                <strong>Charging Stops:</strong>
+
+                {{ stops }}
+
+            </p>
+
+            {% endif %}
+
+        </div>
+
+        <!-- GRAPH -->
+
+        <div class="graph-container">
+
+            <img
+                src="{{ url_for('static', filename=image) }}"
+                alt="Route Graph"
+            >
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const slider =
+            document.getElementById("batterySlider");
+
+        const output =
+            document.getElementById("batteryValue");
+
+        output.innerHTML = slider.value;
+
+        slider.oninput = function () {
+
+            output.innerHTML = this.value;
+
+        }
+
+    </script>
+
+</body>
+
+</html>

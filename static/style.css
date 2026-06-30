@@ -1,0 +1,133 @@
+body {
+
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #020617, #0f172a);
+    color: white;
+}
+
+.container {
+
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px;
+}
+
+h1 {
+
+    text-align: center;
+    font-size: 48px;
+    margin-bottom: 30px;
+    color: #38bdf8;
+}
+
+form {
+
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.4);
+}
+
+.form-group {
+
+    margin-bottom: 25px;
+}
+
+label {
+
+    display: block;
+    margin-bottom: 10px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+select,
+input {
+
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    font-size: 16px;
+    background: #e2e8f0;
+}
+
+select {
+
+    cursor: pointer;
+}
+
+button {
+
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #06b6d4, #3b82f6);
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+
+    transform: scale(1.02);
+    opacity: 0.9;
+}
+
+.result-card {
+
+    margin-top: 30px;
+    background: rgba(255,255,255,0.05);
+    padding: 25px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.safe {
+
+    color: #22c55e;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.danger {
+
+    color: #ef4444;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.warning {
+
+    color: #facc15;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.graph-container {
+
+    margin-top: 30px;
+    text-align: center;
+}
+
+.graph-container img {
+
+    width: 100%;
+    max-width: 1000px;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+}
+
+#batteryValue {
+
+    font-size: 22px;
+    font-weight: bold;
+    color: #38bdf8;
+}
